@@ -1,0 +1,31 @@
+const express = require('express');
+const cors = require('cors'); // 👈 ajouter ceci
+
+// creation instance
+const app = express();
+
+require('dotenv').config();
+
+// 👇 Activer CORS AVANT les routes
+app.use(cors({
+  origin: 'http://localhost:3000', // autoriser React
+  credentials: true // seulement si tu utilises cookies/auth
+}));
+
+// middleware body parser
+app.use(express.json());
+
+// connect to database
+const connectDB = require('./config/connectDB');
+connectDB();
+
+// routes
+app.use('/api/contact', require('./routes/contact'));
+
+const port = process.env.PORT;
+
+app.listen(port, (error) => {
+  error
+    ? console.error(`Fail to connect, ${error}`)
+    : console.log(`Server is running on port ${port}...`);
+});
